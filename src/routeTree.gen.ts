@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SkillGapRouteImport } from './routes/skill-gap'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RecommendationRouteImport } from './routes/recommendation'
 import { Route as LoginRouteImport } from './routes/login'
@@ -22,6 +23,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SkillGapRoute = SkillGapRouteImport.update({
   id: '/skill-gap',
   path: '/skill-gap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResumeRoute = ResumeRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/signup': typeof SignupRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recommendation'
     | '/resume'
+    | '/signup'
     | '/skill-gap'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recommendation'
     | '/resume'
+    | '/signup'
     | '/skill-gap'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/recommendation'
     | '/resume'
+    | '/signup'
     | '/skill-gap'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RecommendationRoute: typeof RecommendationRoute
   ResumeRoute: typeof ResumeRoute
+  SignupRoute: typeof SignupRoute
   SkillGapRoute: typeof SkillGapRoute
 }
 
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/skill-gap'
       fullPath: '/skill-gap'
       preLoaderRoute: typeof SkillGapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/resume': {
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RecommendationRoute: RecommendationRoute,
   ResumeRoute: ResumeRoute,
+  SignupRoute: SignupRoute,
   SkillGapRoute: SkillGapRoute,
 }
 export const routeTree = rootRouteImport
