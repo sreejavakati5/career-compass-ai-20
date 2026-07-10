@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SkillGapRouteImport } from './routes/skill-gap'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RecommendationRouteImport } from './routes/recommendation'
 import { Route as AssessmentRouteImport } from './routes/assessment'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const SkillGapRoute = SkillGapRouteImport.update({
+  id: '/skill-gap',
+  path: '/skill-gap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResumeRoute = ResumeRouteImport.update({
   id: '/resume',
   path: '/resume',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/assessment': typeof AssessmentRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/assessment': typeof AssessmentRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,12 +70,25 @@ export interface FileRoutesById {
   '/assessment': typeof AssessmentRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
+  '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/assessment' | '/recommendation' | '/resume'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/assessment'
+    | '/recommendation'
+    | '/resume'
+    | '/skill-gap'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/assessment' | '/recommendation' | '/resume'
+  to:
+    | '/'
+    | '/about'
+    | '/assessment'
+    | '/recommendation'
+    | '/resume'
+    | '/skill-gap'
   id:
     | '__root__'
     | '/'
@@ -75,6 +96,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/recommendation'
     | '/resume'
+    | '/skill-gap'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -83,10 +105,18 @@ export interface RootRouteChildren {
   AssessmentRoute: typeof AssessmentRoute
   RecommendationRoute: typeof RecommendationRoute
   ResumeRoute: typeof ResumeRoute
+  SkillGapRoute: typeof SkillGapRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/skill-gap': {
+      id: '/skill-gap'
+      path: '/skill-gap'
+      fullPath: '/skill-gap'
+      preLoaderRoute: typeof SkillGapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resume': {
       id: '/resume'
       path: '/resume'
@@ -131,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentRoute: AssessmentRoute,
   RecommendationRoute: RecommendationRoute,
   ResumeRoute: ResumeRoute,
+  SkillGapRoute: SkillGapRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
