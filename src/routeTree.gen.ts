@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SkillGapRouteImport } from './routes/skill-gap'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RecommendationRouteImport } from './routes/recommendation'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AssessmentRouteImport } from './routes/assessment'
@@ -31,6 +32,11 @@ const ResumeRoute = ResumeRouteImport.update({
 const RecommendationRoute = RecommendationRouteImport.update({
   id: '/recommendation',
   path: '/recommendation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/assessment': typeof AssessmentRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/skill-gap': typeof SkillGapRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/assessment': typeof AssessmentRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/skill-gap': typeof SkillGapRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/assessment': typeof AssessmentRoute
   '/contact': typeof ContactRoute
   '/dashboard': typeof DashboardRoute
+  '/login': typeof LoginRoute
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/skill-gap': typeof SkillGapRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/contact'
     | '/dashboard'
+    | '/login'
     | '/recommendation'
     | '/resume'
     | '/skill-gap'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/contact'
     | '/dashboard'
+    | '/login'
     | '/recommendation'
     | '/resume'
     | '/skill-gap'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/assessment'
     | '/contact'
     | '/dashboard'
+    | '/login'
     | '/recommendation'
     | '/resume'
     | '/skill-gap'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   AssessmentRoute: typeof AssessmentRoute
   ContactRoute: typeof ContactRoute
   DashboardRoute: typeof DashboardRoute
+  LoginRoute: typeof LoginRoute
   RecommendationRoute: typeof RecommendationRoute
   ResumeRoute: typeof ResumeRoute
   SkillGapRoute: typeof SkillGapRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/recommendation'
       fullPath: '/recommendation'
       preLoaderRoute: typeof RecommendationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   AssessmentRoute: AssessmentRoute,
   ContactRoute: ContactRoute,
   DashboardRoute: DashboardRoute,
+  LoginRoute: LoginRoute,
   RecommendationRoute: RecommendationRoute,
   ResumeRoute: ResumeRoute,
   SkillGapRoute: SkillGapRoute,
