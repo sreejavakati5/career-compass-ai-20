@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SkillGapRouteImport } from './routes/skill-gap'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ResumeRouteImport } from './routes/resume'
 import { Route as RecommendationRouteImport } from './routes/recommendation'
@@ -24,6 +25,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SkillGapRoute = SkillGapRouteImport.update({
   id: '/skill-gap',
   path: '/skill-gap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRoutesById {
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/recommendation': typeof RecommendationRoute
   '/resume': typeof ResumeRoute
   '/signup': typeof SignupRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skill-gap': typeof SkillGapRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/recommendation'
     | '/resume'
     | '/signup'
+    | '/sitemap.xml'
     | '/skill-gap'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/recommendation'
     | '/resume'
     | '/signup'
+    | '/sitemap.xml'
     | '/skill-gap'
   id:
     | '__root__'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/recommendation'
     | '/resume'
     | '/signup'
+    | '/sitemap.xml'
     | '/skill-gap'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   RecommendationRoute: typeof RecommendationRoute
   ResumeRoute: typeof ResumeRoute
   SignupRoute: typeof SignupRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkillGapRoute: typeof SkillGapRoute
 }
 
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/skill-gap'
       fullPath: '/skill-gap'
       preLoaderRoute: typeof SkillGapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   RecommendationRoute: RecommendationRoute,
   ResumeRoute: ResumeRoute,
   SignupRoute: SignupRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkillGapRoute: SkillGapRoute,
 }
 export const routeTree = rootRouteImport
